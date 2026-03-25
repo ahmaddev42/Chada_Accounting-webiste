@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FaCalculator, FaBalanceScale, FaHome, FaBriefcase, FaBuilding, FaUsers } from "react-icons/fa";
+import Logo from "@/components/Logo";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -10,18 +12,18 @@ const navLinks = [
     label: "Services",
     href: "/services",
     children: [
-      { label: "Accounting Services", href: "/services#accounting", desc: "Bookkeeping, tax, payroll & reporting" },
-      { label: "Paralegal Services", href: "/services#paralegal", desc: "Business registration, contracts & disputes" },
+      { label: "Accounting Services", href: "/services/accounting", desc: "Bookkeeping, tax prep, tax planning, payroll & financial reporting", icon: FaCalculator },
+      { label: "Paralegal Services", href: "/services/paralegal", desc: "Business registration, contract review & dispute support", icon: FaBalanceScale },
     ],
   },
   {
     label: "Industries",
     href: "/industries",
     children: [
-      { label: "Real Estate", href: "/industries#real-estate", desc: "Property buyers, sellers & investors" },
-      { label: "Small Business", href: "/industries#small-business", desc: "Startups & small companies" },
-      { label: "Corporates", href: "/industries#corporates", desc: "Large company accounting & compliance" },
-      { label: "Individuals", href: "/industries#individuals", desc: "Personal tax & legal documentation" },
+      { label: "Real Estate", href: "/industries/real-estate", desc: "Property tax planning & legal docs for buyers, sellers & investors", icon: FaHome },
+      { label: "Small Business", href: "/industries/small-business", desc: "Accounting, payroll, GST/HST & business registration for startups", icon: FaBriefcase },
+      { label: "Corporates", href: "/industries/corporates", desc: "Corporate tax, financial reporting & regulatory compliance", icon: FaBuilding },
+      { label: "Individuals", href: "/industries/individuals", desc: "Personal tax filing, immigration support & legal documentation", icon: FaUsers },
     ],
   },
   { label: "Contact Us", href: "/contact" },
@@ -33,14 +35,15 @@ const Header = () => {
   const location = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-surface/95 backdrop-blur-sm">
-      <div className="container flex h-16 items-center justify-between">
-        <Link to="/" className="text-xl font-bold tracking-tight text-foreground">
-          CHADA<span className="font-normal text-muted-foreground ml-1">Accounting</span>
+    <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur-sm shadow-sm">
+      <div className="max-w-[1280px] mx-auto px-6 flex h-16 items-center justify-between">
+        {/* Logo */}
+        <Link to="/" className="flex items-center">
+          <Logo variant="dark" size="sm" />
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1">
+        {/* Desktop Nav - centered */}
+        <nav className="hidden lg:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
           {navLinks.map((link) => (
             <div
               key={link.label}
@@ -59,15 +62,18 @@ const Header = () => {
               </Link>
 
               {link.children && activeDropdown === link.label && (
-                <div className="absolute top-full left-0 mt-1 w-72 rounded-lg border border-border bg-surface p-2 shadow-lg animate-in fade-in slide-in-from-top-2 duration-200">
+                <div className="absolute top-full left-0 mt-1 w-72 rounded-lg border border-border bg-white p-2 shadow-lg animate-in fade-in slide-in-from-top-2 duration-200">
                   {link.children.map((child) => (
                     <Link
                       key={child.label}
                       to={child.href}
-                      className="block rounded-md px-3 py-2.5 transition-colors hover:bg-surface-alt"
+                      className="flex items-start gap-3 rounded-md px-3 py-2.5 transition-colors hover:bg-slate-50"
                     >
-                      <div className="text-sm font-medium text-foreground">{child.label}</div>
-                      <div className="text-xs text-muted-foreground mt-0.5">{child.desc}</div>
+                      <child.icon className="h-4 w-4 text-accent mt-0.5 flex-shrink-0" />
+                      <div>
+                        <div className="text-sm font-medium text-foreground">{child.label}</div>
+                        <div className="text-xs text-muted-foreground mt-0.5">{child.desc}</div>
+                      </div>
                     </Link>
                   ))}
                 </div>
@@ -76,6 +82,7 @@ const Header = () => {
           ))}
         </nav>
 
+        {/* Right buttons */}
         <div className="hidden lg:flex items-center gap-3">
           <Link to="/login">
             <Button variant="ghost" size="sm">Login</Button>
@@ -93,7 +100,7 @@ const Header = () => {
 
       {/* Mobile Nav */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-border bg-surface px-4 pb-4">
+        <div className="lg:hidden border-t border-border bg-white px-4 pb-4">
           {navLinks.map((link) => (
             <div key={link.label}>
               <Link
@@ -107,9 +114,10 @@ const Header = () => {
                 <Link
                   key={child.label}
                   to={child.href}
-                  className="block py-2 pl-4 text-sm text-muted-foreground"
+                  className="flex items-center gap-2 py-2 pl-4 text-sm text-muted-foreground"
                   onClick={() => setMobileOpen(false)}
                 >
+                  <child.icon className="h-3.5 w-3.5 text-accent" />
                   {child.label}
                 </Link>
               ))}

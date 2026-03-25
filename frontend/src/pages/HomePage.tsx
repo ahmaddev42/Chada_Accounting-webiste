@@ -1,0 +1,311 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+import {
+  FaCalculator, FaBalanceScale, FaHome, FaBriefcase, FaBuilding, FaUsers,
+  FaMedal, FaShieldAlt, FaClock, FaStar, FaNewspaper, FaLightbulb, FaChartLine
+} from "react-icons/fa";
+
+const HomePage = () => {
+  return (
+    <>
+      {/* ── Hero ── */}
+      <section className="relative overflow-hidden min-h-[620px] flex items-center">
+        <div className="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80"
+            alt="Modern office building"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0f2044]/90 via-[#0f2044]/80 to-[#0f2044]/70" />
+        </div>
+        <div className="relative w-full max-w-[1280px] mx-auto px-6 py-16 md:py-24 text-center">
+          <div className="h-px w-16 bg-accent mb-8 mx-auto" />
+          <h1 className="text-4xl md:text-6xl font-bold text-white leading-tight tracking-tight max-w-3xl mx-auto">
+            Professional Accounting & Paralegal Services
+          </h1>
+          <p className="mt-6 text-lg text-white/70 leading-relaxed max-w-xl mx-auto">
+            Precision in every entry. Clarity in every counsel. Trusted by businesses and individuals across industries.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 mt-10">
+            <Link to="/contact">
+              <Button variant="hero" size="xl">Get Started</Button>
+            </Link>
+            <Link to="/services">
+              <Button variant="hero-outline" size="xl">Our Services</Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── About Overview ── */}
+      <section className="py-20 bg-white">
+        <div className="max-w-[1280px] mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-4">Who We Are</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-6">
+                A Trusted Partner for Your Financial & Legal Needs
+              </h2>
+              <p className="text-muted-foreground leading-relaxed text-lg mb-4">
+                Chada Accounting and Paralegal is a full-service firm providing expert accounting and paralegal solutions. We combine financial precision with legal expertise to help businesses and individuals achieve their goals with confidence.
+              </p>
+              <p className="text-muted-foreground leading-relaxed mb-8">
+                Our team of experienced professionals is committed to delivering accurate, reliable, and timely solutions that help our clients succeed.
+              </p>
+              <Link to="/about" className="inline-flex items-center gap-2 text-accent font-medium text-sm hover:gap-3 transition-all">
+                Learn more about us <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="relative">
+              <img
+                src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80"
+                alt="Accounting professionals at work"
+                className="rounded-xl shadow-xl w-full object-cover h-[380px]"
+              />
+              <div className="absolute -bottom-6 -left-6 bg-accent text-white rounded-xl p-5 shadow-lg">
+                <div className="text-3xl font-bold">10+</div>
+                <div className="text-sm opacity-90 mt-1">Years of Experience</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Services Overview ── */}
+      <section className="py-20 bg-slate-50">
+        <div className="max-w-[1280px] mx-auto px-6">
+          <div className="text-center mb-14">
+            <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-4">Our Services</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight">What We Offer</h2>
+          </div>
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {[
+              {
+                icon: FaCalculator,
+                title: "Accounting Services",
+                desc: "From bookkeeping and tax preparation to payroll management and financial reporting — we keep your numbers accurate and compliant.",
+                href: "/services/accounting",
+                img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80",
+              },
+              {
+                icon: FaBalanceScale,
+                title: "Paralegal Services",
+                desc: "Business registration, contract review, and dispute support — professional legal assistance to protect your interests.",
+                href: "/services/paralegal",
+                img: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
+              },
+            ].map((service) => (
+              <Link
+                key={service.title}
+                to={service.href}
+                className="group block rounded-xl border border-border bg-white overflow-hidden transition-all hover:shadow-lg hover:border-accent"
+              >
+                <div className="h-48 overflow-hidden">
+                  <img src={service.img} alt={service.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="p-8">
+                  <service.icon className="h-8 w-8 text-accent mb-4" />
+                  <h3 className="text-xl font-semibold text-foreground mb-3">{service.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{service.desc}</p>
+                  <span className="inline-flex items-center gap-2 mt-5 text-accent font-medium text-sm group-hover:gap-3 transition-all">
+                    Learn More <ArrowRight className="h-4 w-4" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Industries ── */}
+      <section className="py-20 bg-white">
+        <div className="max-w-[1280px] mx-auto px-6">
+          <div className="text-center mb-14">
+            <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-4">Industries</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight">Who We Serve</h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              {
+                icon: FaHome,
+                label: "Real Estate",
+                href: "/industries/real-estate",
+                img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80",
+                desc: "Property buyers, sellers & investors",
+              },
+              {
+                icon: FaBriefcase,
+                label: "Small Business",
+                href: "/industries/small-business",
+                img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80",
+                desc: "Startups & growing companies",
+              },
+              {
+                icon: FaBuilding,
+                label: "Corporates",
+                href: "/industries/corporates",
+                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80",
+                desc: "Large company accounting & compliance",
+              },
+              {
+                icon: FaUsers,
+                label: "Individuals",
+                href: "/industries/individuals",
+                img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=80",
+                desc: "Personal tax & legal documentation",
+              },
+            ].map((item) => (
+              <Link
+                key={item.label}
+                to={item.href}
+                className="group block rounded-xl border border-border overflow-hidden transition-all hover:shadow-lg hover:border-accent"
+              >
+                <div className="h-40 overflow-hidden">
+                  <img src={item.img} alt={item.label} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="p-5 bg-white">
+                  <div className="flex items-center gap-3 mb-2">
+                    <item.icon className="h-5 w-5 text-accent" />
+                    <span className="font-semibold text-foreground">{item.label}</span>
+                  </div>
+                  <p className="text-sm text-muted-foreground">{item.desc}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Why Choose Us ── */}
+      <section className="py-20 bg-slate-50">
+        <div className="max-w-[1280px] mx-auto px-6">
+          <div className="text-center mb-14">
+            <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-4">Why Choose Us</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight">Built on Trust & Expertise</h2>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: FaMedal,
+                title: "Experienced Professionals",
+                desc: "Years of industry expertise across accounting and legal fields.",
+                img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&q=80",
+              },
+              {
+                icon: FaShieldAlt,
+                title: "Reliable Service",
+                desc: "Consistent, dependable solutions tailored to your needs.",
+                img: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=80",
+              },
+              {
+                icon: FaClock,
+                title: "Fast Response",
+                desc: "Timely communication and quick turnaround on all matters.",
+                img: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&q=80",
+              },
+              {
+                icon: FaStar,
+                title: "Trusted by Clients",
+                desc: "A growing base of satisfied clients across all industries.",
+                img: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=400&q=80",
+              },
+            ].map((item) => (
+              <div key={item.title} className="rounded-xl border border-border bg-white overflow-hidden hover:shadow-md transition-shadow">
+                <div className="h-36 overflow-hidden">
+                  <img src={item.img} alt={item.title} className="w-full h-full object-cover" />
+                </div>
+                <div className="p-6 text-center">
+                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10">
+                    <item.icon className="h-5 w-5 text-accent" />
+                  </div>
+                  <h3 className="font-semibold text-foreground mb-2">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Insights ── */}
+      <section className="py-20 bg-white">
+        <div className="max-w-[1280px] mx-auto px-6">
+          <div className="text-center mb-14">
+            <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-4">Insights</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight">Latest Articles & Updates</h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                icon: FaNewspaper,
+                title: "Tax Planning Tips for Small Businesses",
+                desc: "Learn how to legally reduce your tax burden and keep more of your hard-earned revenue this fiscal year.",
+                img: "https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=600&q=80",
+                date: "March 2026",
+              },
+              {
+                icon: FaLightbulb,
+                title: "Why Every Startup Needs a Paralegal",
+                desc: "From business registration to contract review, discover how paralegal services protect your new venture.",
+                img: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
+                date: "February 2026",
+              },
+              {
+                icon: FaChartLine,
+                title: "Financial Reporting Best Practices",
+                desc: "Accurate financial reports are the backbone of smart business decisions. Here's what you need to know.",
+                img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80",
+                date: "January 2026",
+              },
+            ].map((article) => (
+              <div key={article.title} className="rounded-xl border border-border bg-white overflow-hidden hover:shadow-md transition-shadow group">
+                <div className="h-44 overflow-hidden">
+                  <img src={article.img} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="p-6">
+                  <p className="text-xs text-muted-foreground mb-3">{article.date}</p>
+                  <h3 className="font-semibold text-foreground mb-2 leading-snug">{article.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{article.desc}</p>
+                  <span className="inline-flex items-center gap-1 mt-4 text-accent text-sm font-medium group-hover:gap-2 transition-all">
+                    Read more <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA ── */}
+      <section className="relative py-24 overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1920&q=80"
+            alt="Team meeting"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-[#0f2044]/90" />
+        </div>
+        <div className="relative max-w-[1280px] mx-auto px-6 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
+            Ready to Get Started?
+          </h2>
+          <p className="mt-4 text-white/70 text-lg max-w-lg mx-auto">
+            Contact us today for a free consultation or request a personalized quote.
+          </p>
+          <div className="flex justify-center flex-wrap gap-4 mt-10">
+            <Link to="/contact">
+              <Button variant="hero" size="xl">Contact Us</Button>
+            </Link>
+            <Link to="/request-quote">
+              <Button variant="hero-outline" size="xl">Request a Quote</Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default HomePage;
