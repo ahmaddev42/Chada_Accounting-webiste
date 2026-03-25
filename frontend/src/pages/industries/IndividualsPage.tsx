@@ -34,7 +34,7 @@ const IndividualsPage = () => (
     {/* Hero */}
     <section className="relative overflow-hidden min-h-[340px] flex items-center">
       <div className="absolute inset-0">
-        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1920&q=80" alt="Individuals" className="w-full h-full object-cover" />
+        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1920&q=80" alt="Individuals" className="w-full h-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 bg-[#0f2044]/85" />
       </div>
       <div className="relative max-w-[1280px] mx-auto px-6 py-20 text-center w-full">
@@ -78,7 +78,7 @@ const IndividualsPage = () => (
             </div>
           </div>
           <div>
-            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80" alt="Individuals" className="rounded-2xl shadow-2xl w-full object-cover h-[420px]" />
+            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80" alt="Individuals" className="rounded-2xl shadow-2xl w-full object-cover h-[420px]" loading="lazy" />
           </div>
         </div>
       </div>

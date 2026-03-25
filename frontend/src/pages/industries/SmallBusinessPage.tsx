@@ -34,7 +34,7 @@ const SmallBusinessPage = () => (
     {/* Hero */}
     <section className="relative overflow-hidden min-h-[340px] flex items-center">
       <div className="absolute inset-0">
-        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1920&q=80" alt="Small Business" className="w-full h-full object-cover" />
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1920&q=80" alt="Small Business" className="w-full h-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 bg-[#0f2044]/85" />
       </div>
       <div className="relative max-w-[1280px] mx-auto px-6 py-20 text-center w-full">
@@ -78,7 +78,7 @@ const SmallBusinessPage = () => (
             </div>
           </div>
           <div>
-            <img src="https://images.unsplash.com/photo-1664575602554-2087b04935a5?w=800&q=80" alt="Small Business" className="rounded-2xl shadow-2xl w-full object-cover h-[420px]" />
+            <img src="https://images.unsplash.com/photo-1664575602554-2087b04935a5?w=800&q=80" alt="Small Business" className="rounded-2xl shadow-2xl w-full object-cover h-[420px]" loading="lazy" />
           </div>
         </div>
       </div>

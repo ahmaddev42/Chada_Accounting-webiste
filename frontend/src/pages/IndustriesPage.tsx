@@ -79,6 +79,7 @@ const IndustriesPage = () => {
             src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1920&q=80"
             alt="Industries"
             className="w-full h-full object-cover"
+            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-[#0f2044]/85" />
         </div>
@@ -134,6 +135,7 @@ const IndustriesPage = () => {
                     src={industry.img}
                     alt={industry.title}
                     className="rounded-2xl shadow-2xl w-full object-cover h-[440px]"
+                    loading="lazy"
                   />
                   <div className="absolute -bottom-5 -right-5 bg-accent text-white rounded-xl px-5 py-4 shadow-lg hidden md:block">
                     <industry.icon className="h-6 w-6 mb-1" />

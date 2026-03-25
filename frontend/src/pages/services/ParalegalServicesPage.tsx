@@ -31,7 +31,7 @@ const ParalegalServicesPage = () => (
     {/* Hero */}
     <section className="relative overflow-hidden min-h-[340px] flex items-center">
       <div className="absolute inset-0">
-        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1920&q=80" alt="Paralegal Services" className="w-full h-full object-cover" />
+        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1920&q=80" alt="Paralegal Services" className="w-full h-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 bg-[#0f2044]/85" />
       </div>
       <div className="relative max-w-[1280px] mx-auto px-6 py-20 text-center w-full">
@@ -66,7 +66,7 @@ const ParalegalServicesPage = () => (
               </div>
             </div>
             <div className={i % 2 !== 0 ? "md:order-1" : ""}>
-              <img src={s.img} alt={s.title} className="rounded-2xl shadow-xl w-full object-cover h-[360px]" />
+              <img src={s.img} alt={s.title} className="rounded-2xl shadow-xl w-full object-cover h-[360px]" loading="lazy" />
             </div>
           </div>
         </div>

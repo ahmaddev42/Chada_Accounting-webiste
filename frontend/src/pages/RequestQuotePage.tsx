@@ -80,7 +80,7 @@ const RequestQuotePage = () => {
       {/* Hero */}
       <section className="relative overflow-hidden min-h-[280px] flex items-center">
         <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&q=80" alt="Request a Quote" className="w-full h-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&q=80" alt="Request a Quote" className="w-full h-full object-cover" fetchPriority="high" />
           <div className="absolute inset-0 bg-[#0f2044]/85" />
         </div>
         <div className="relative max-w-[1280px] mx-auto px-6 py-20 text-center w-full">

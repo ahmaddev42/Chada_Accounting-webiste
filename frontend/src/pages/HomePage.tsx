@@ -16,6 +16,7 @@ const HomePage = () => {
             src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80"
             alt="Modern office building"
             className="w-full h-full object-cover"
+            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0f2044]/90 via-[#0f2044]/80 to-[#0f2044]/70" />
         </div>
@@ -62,6 +63,7 @@ const HomePage = () => {
                 src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80"
                 alt="Accounting professionals at work"
                 className="rounded-xl shadow-xl w-full object-cover h-[380px]"
+                loading="lazy"
               />
               <div className="absolute -bottom-6 -left-6 bg-accent text-white rounded-xl p-5 shadow-lg">
                 <div className="text-3xl font-bold">10+</div>
@@ -102,7 +104,7 @@ const HomePage = () => {
                 className="group block rounded-xl border border-border bg-white overflow-hidden transition-all hover:shadow-lg hover:border-accent"
               >
                 <div className="h-48 overflow-hidden">
-                  <img src={service.img} alt={service.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img src={service.img} alt={service.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                 </div>
                 <div className="p-8">
                   <service.icon className="h-8 w-8 text-accent mb-4" />
@@ -162,7 +164,7 @@ const HomePage = () => {
                 className="group block rounded-xl border border-border overflow-hidden transition-all hover:shadow-lg hover:border-accent"
               >
                 <div className="h-40 overflow-hidden">
-                  <img src={item.img} alt={item.label} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img src={item.img} alt={item.label} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                 </div>
                 <div className="p-5 bg-white">
                   <div className="flex items-center gap-3 mb-2">
@@ -213,7 +215,7 @@ const HomePage = () => {
             ].map((item) => (
               <div key={item.title} className="rounded-xl border border-border bg-white overflow-hidden hover:shadow-md transition-shadow">
                 <div className="h-36 overflow-hidden">
-                  <img src={item.img} alt={item.title} className="w-full h-full object-cover" />
+                  <img src={item.img} alt={item.title} className="w-full h-full object-cover" loading="lazy" />
                 </div>
                 <div className="p-6 text-center">
                   <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10">
@@ -261,7 +263,7 @@ const HomePage = () => {
             ].map((article) => (
               <div key={article.title} className="rounded-xl border border-border bg-white overflow-hidden hover:shadow-md transition-shadow group">
                 <div className="h-44 overflow-hidden">
-                  <img src={article.img} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img src={article.img} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                 </div>
                 <div className="p-6">
                   <p className="text-xs text-muted-foreground mb-3">{article.date}</p>
@@ -284,6 +286,7 @@ const HomePage = () => {
             src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1920&q=80"
             alt="Team meeting"
             className="w-full h-full object-cover"
+            loading="lazy"
           />
           <div className="absolute inset-0 bg-[#0f2044]/90" />
         </div>

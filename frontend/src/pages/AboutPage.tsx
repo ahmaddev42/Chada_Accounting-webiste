@@ -13,6 +13,7 @@ const AboutPage = () => {
             src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80"
             alt="Office interior"
             className="w-full h-full object-cover"
+            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-[#0f2044]/85" />
         </div>
@@ -49,6 +50,7 @@ const AboutPage = () => {
                 src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80"
                 alt="Professional team"
                 className="rounded-xl shadow-xl w-full object-cover h-[380px]"
+                loading="lazy"
               />
             </div>
           </div>
@@ -64,6 +66,7 @@ const AboutPage = () => {
                 src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80"
                 alt="Mission"
                 className="rounded-xl shadow-xl w-full object-cover h-[360px]"
+                loading="lazy"
               />
             </div>
             <div>
@@ -134,6 +137,7 @@ const AboutPage = () => {
                 src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80"
                 alt="Our team"
                 className="rounded-xl shadow-xl w-full object-cover h-[340px]"
+                loading="lazy"
               />
             </div>
           </div>

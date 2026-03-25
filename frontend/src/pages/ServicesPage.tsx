@@ -70,6 +70,7 @@ const ServicesPage = () => {
             src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&q=80"
             alt="Services"
             className="w-full h-full object-cover"
+            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-[#0f2044]/85" />
         </div>
@@ -97,7 +98,7 @@ const ServicesPage = () => {
             {accountingServices.map((s) => (
               <div key={s.title} className="rounded-xl border border-border bg-white overflow-hidden transition-all hover:border-accent hover:shadow-lg group">
                 <div className="h-44 overflow-hidden">
-                  <img src={s.img} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img src={s.img} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                 </div>
                 <div className="p-6">
                   <div className="h-11 w-11 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
@@ -127,7 +128,7 @@ const ServicesPage = () => {
             {paralegalServices.map((s) => (
               <div key={s.title} className="rounded-xl border border-border bg-white overflow-hidden transition-all hover:border-accent hover:shadow-lg group">
                 <div className="h-44 overflow-hidden">
-                  <img src={s.img} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img src={s.img} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                 </div>
                 <div className="p-6">
                   <div className="h-11 w-11 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
