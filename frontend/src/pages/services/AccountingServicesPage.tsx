@@ -80,7 +80,9 @@ const AccountingServicesPage = () => (
               </div>
             </div>
             <div className={i % 2 !== 0 ? "md:order-1" : ""}>
-              <img src={s.img} alt={s.title} className="rounded-2xl shadow-xl w-full object-cover h-[360px]" loading="lazy" />
+              <div className="rounded-2xl shadow-xl overflow-hidden w-full h-[360px] bg-slate-100">
+                <img src={s.img} alt={s.title} className="w-full h-full object-cover object-center" loading="lazy" />
+              </div>
             </div>
           </div>
         </div>

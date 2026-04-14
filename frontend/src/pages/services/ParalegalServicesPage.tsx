@@ -21,7 +21,7 @@ const services = [
     icon: FaGavel,
     title: "Dispute Support",
     desc: "Helping in small legal matters, providing mediation support, and offering professional dispute resolution guidance to protect your rights.",
-    img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=700&q=80",
+    img: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=700&h=500&fit=crop&q=80",
     points: ["Small claims court preparation", "Demand letter drafting", "Mediation document support", "Legal correspondence assistance"],
   },
 ];
@@ -31,7 +31,7 @@ const ParalegalServicesPage = () => (
     {/* Hero */}
     <section className="relative overflow-hidden min-h-[340px] flex items-center">
       <div className="absolute inset-0">
-        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1920&q=80" alt="Paralegal Services" className="w-full h-full object-cover" fetchPriority="high" />
+        <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1920&q=80" alt="Paralegal Services" className="w-full h-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 bg-[#0f2044]/85" />
       </div>
       <div className="relative max-w-[1280px] mx-auto px-6 py-20 text-center w-full">
@@ -66,7 +66,9 @@ const ParalegalServicesPage = () => (
               </div>
             </div>
             <div className={i % 2 !== 0 ? "md:order-1" : ""}>
-              <img src={s.img} alt={s.title} className="rounded-2xl shadow-xl w-full object-cover h-[360px]" loading="lazy" />
+              <div className="rounded-2xl shadow-xl overflow-hidden w-full h-[360px] bg-slate-100">
+                <img src={s.img} alt={s.title} className="w-full h-full object-cover object-center" loading="lazy" />
+              </div>
             </div>
           </div>
         </div>
