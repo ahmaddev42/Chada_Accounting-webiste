@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FaLinkedin, FaTwitter, FaFacebook } from "react-icons/fa";
+import { FaTwitter, FaFacebook, FaInstagram } from "react-icons/fa";
 import Logo from "@/components/Logo";
 
 const footerLinks = {
@@ -33,14 +33,14 @@ const Footer = () => {
               Professional accounting and paralegal services you can trust. Precision in every entry. Clarity in every counsel.
             </p>
             <div className="flex gap-2.5 mt-5">
-              <a href="#" className="h-8 w-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
-                <FaLinkedin className="h-3.5 w-3.5" />
-              </a>
-              <a href="#" className="h-8 w-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
-                <FaTwitter className="h-3.5 w-3.5" />
-              </a>
-              <a href="#" className="h-8 w-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
+              <a href="https://www.facebook.com/chadhaaccountingNparalegal/" target="_blank" rel="noopener noreferrer" className="h-8 w-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
                 <FaFacebook className="h-3.5 w-3.5" />
+              </a>
+              <a href="https://www.instagram.com/chadhaccntng/" target="_blank" rel="noopener noreferrer" className="h-8 w-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
+                <FaInstagram className="h-3.5 w-3.5" />
+              </a>
+              <a href="https://x.com/ChadhaAccountng" target="_blank" rel="noopener noreferrer" className="h-8 w-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
+                <FaTwitter className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>
