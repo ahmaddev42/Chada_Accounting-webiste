@@ -61,8 +61,14 @@ const Header = () => {
                 {link.children && <ChevronDown className="h-3.5 w-3.5" />}
               </Link>
 
-              {link.children && activeDropdown === link.label && (
-                <div className="absolute top-full left-0 mt-1 w-72 rounded-lg border border-border bg-white p-2 shadow-lg animate-in fade-in slide-in-from-top-2 duration-200">
+              {link.children && (
+                <div 
+                  className={`absolute top-full left-0 mt-1 w-72 rounded-lg border border-border bg-white p-2 shadow-lg transition-all duration-200 ease-out ${
+                    activeDropdown === link.label 
+                      ? 'opacity-100 translate-y-0 visible' 
+                      : 'opacity-0 -translate-y-1 invisible'
+                  }`}
+                >
                   {link.children.map((child) => (
                     <Link
                       key={child.label}
