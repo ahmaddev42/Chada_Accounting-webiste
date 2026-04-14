@@ -192,7 +192,7 @@ const HomePage = () => {
                 icon: FaMedal,
                 title: "Experienced Professionals",
                 desc: "Years of industry expertise across accounting and legal fields.",
-                img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&q=80",
+                img: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&q=80",
               },
               {
                 icon: FaShieldAlt,
