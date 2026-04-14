@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { FaHome, FaArrowRight, FaCheckCircle, FaFileAlt, FaChartLine, FaBalanceScale, FaHandshake } from "react-icons/fa";
+import { useEffect, useState } from "react";
 
 const services = [
   {
@@ -29,99 +30,107 @@ const services = [
   },
 ];
 
-const RealEstatePage = () => (
-  <>
-    {/* Hero */}
-    <section className="relative overflow-hidden min-h-[340px] flex items-center">
-      <div className="absolute inset-0">
-        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80" alt="Real Estate" className="w-full h-full object-cover" fetchPriority="high" />
-        <div className="absolute inset-0 bg-[#0f2044]/85" />
-      </div>
-      <div className="relative max-w-[1280px] mx-auto px-6 py-20 text-center w-full">
-        <div className="inline-flex items-center gap-2 bg-accent/20 text-accent text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full mb-6">
-          <FaHome className="h-3.5 w-3.5" /> Industries
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">Real Estate</h1>
-        <p className="mt-5 text-lg text-white/70 max-w-xl mx-auto leading-relaxed">
-          Smart financial and legal support for property buyers, sellers, and investors.
-        </p>
-      </div>
-    </section>
+const RealEstatePage = () => {
+  const [isVisible, setIsVisible] = useState(false);
 
-    {/* Overview */}
-    <section className="py-20 bg-white">
-      <div className="max-w-[1280px] mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-14 items-center">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-4">Who We Help</p>
-            <h2 className="text-3xl font-bold text-foreground tracking-tight mb-5">Real Estate Professionals & Investors</h2>
-            <p className="text-muted-foreground leading-relaxed mb-5">
-              Whether you're a first-time homebuyer, a seasoned investor, or a real estate agent managing multiple transactions, Chada Accounting and Paralegal provides the financial clarity and legal documentation you need to close deals with confidence.
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-8">
-              We understand the complexities of real estate transactions — from capital gains tax to title transfers — and help you stay compliant and financially optimized at every step.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {[
-                "Property acquisition & disposition tax planning",
-                "Rental income reporting and deductions",
-                "Title and transaction document preparation",
-                "Capital gains tax strategy for investors",
-                "Legal compliance for property transfers",
-                "Financial reporting for real estate portfolios",
-              ].map((p) => (
-                <div key={p} className="flex items-start gap-2.5">
-                  <FaCheckCircle className="h-4 w-4 text-accent mt-0.5 flex-shrink-0" />
-                  <span className="text-sm text-foreground">{p}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800&q=80" alt="Real Estate" className="rounded-2xl shadow-2xl w-full object-cover h-[420px]" loading="lazy" />
-          </div>
-        </div>
-      </div>
-    </section>
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
 
-    {/* Services */}
-    <section className="py-20 bg-slate-50">
-      <div className="max-w-[1280px] mx-auto px-6">
-        <div className="text-center mb-12">
-          <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-3">What We Offer</p>
-          <h2 className="text-3xl font-bold text-foreground tracking-tight">Our Real Estate Services</h2>
+  return (
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden min-h-[340px] flex items-center">
+        <div className="absolute inset-0">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80" alt="Real Estate" className="w-full h-full object-cover" fetchPriority="high" />
+          <div className="absolute inset-0 bg-[#0f2044]/85" />
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((s) => (
-            <div key={s.title} className="rounded-xl border border-border bg-white overflow-hidden hover:shadow-lg hover:border-accent transition-all group">
-              <div className="h-40 overflow-hidden">
-                <img src={s.img} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              </div>
-              <div className="p-5">
-                <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center mb-3">
-                  <s.icon className="h-4 w-4 text-accent" />
-                </div>
-                <h3 className="font-semibold text-foreground mb-2">{s.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+        <div className="relative max-w-[1280px] mx-auto px-6 py-20 text-center w-full">
+          <div className={`inline-flex items-center gap-2 bg-accent/20 text-accent text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full mb-6 transition-all duration-700 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-50'}`}>
+            <FaHome className="h-3.5 w-3.5" /> Industries
+          </div>
+          <h1 className={`text-4xl md:text-5xl font-bold text-white tracking-tight transition-all duration-1000 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>Real Estate</h1>
+          <p className={`mt-5 text-lg text-white/70 max-w-xl mx-auto leading-relaxed transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+            Smart financial and legal support for property buyers, sellers, and investors.
+          </p>
+        </div>
+      </section>
+
+      {/* Overview */}
+      <section className="py-20 bg-white">
+        <div className="max-w-[1280px] mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-14 items-center">
+            <div className="animate-in fade-in slide-in-from-left duration-700">
+              <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-4">Who We Help</p>
+              <h2 className="text-3xl font-bold text-foreground tracking-tight mb-5">Real Estate Professionals & Investors</h2>
+              <p className="text-muted-foreground leading-relaxed mb-5">
+                Whether you're a first-time homebuyer, a seasoned investor, or a real estate agent managing multiple transactions, Chada Accounting and Paralegal provides the financial clarity and legal documentation you need to close deals with confidence.
+              </p>
+              <p className="text-muted-foreground leading-relaxed mb-8">
+                We understand the complexities of real estate transactions — from capital gains tax to title transfers — and help you stay compliant and financially optimized at every step.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {[
+                  "Property acquisition & disposition tax planning",
+                  "Rental income reporting and deductions",
+                  "Title and transaction document preparation",
+                  "Capital gains tax strategy for investors",
+                  "Legal compliance for property transfers",
+                  "Financial reporting for real estate portfolios",
+                ].map((p) => (
+                  <div key={p} className="flex items-start gap-2.5">
+                    <FaCheckCircle className="h-4 w-4 text-accent mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-foreground">{p}</span>
+                  </div>
+                ))}
               </div>
             </div>
-          ))}
+            <div className="animate-in fade-in slide-in-from-right duration-700">
+              <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800&q=80" alt="Real Estate" className="rounded-2xl shadow-2xl w-full h-[420px] object-cover" loading="lazy" />
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    {/* CTA */}
-    <section className="py-16 bg-[#0f2044] text-center">
-      <div className="max-w-[1280px] mx-auto px-6">
-        <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Ready to close your next deal?</h2>
-        <p className="text-white/60 mb-8 max-w-lg mx-auto">Let us handle the financial and legal side so you can focus on the property.</p>
-        <div className="flex justify-center gap-4 flex-wrap">
-          <Link to="/contact"><Button variant="hero" size="lg">Contact Us <FaArrowRight className="ml-2 h-3.5 w-3.5" /></Button></Link>
-          <Link to="/request-quote"><Button variant="hero-outline" size="lg">Request a Quote</Button></Link>
+      {/* Services */}
+      <section className="py-20 bg-slate-50">
+        <div className="max-w-[1280px] mx-auto px-6">
+          <div className="text-center mb-12 animate-in fade-in slide-in-from-bottom duration-700">
+            <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-3">What We Offer</p>
+            <h2 className="text-3xl font-bold text-foreground tracking-tight">Our Real Estate Services</h2>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {services.map((s, index) => (
+              <div key={s.title} className={`rounded-xl border border-border bg-white overflow-hidden hover:shadow-lg hover:border-accent transition-all group animate-in fade-in slide-in-from-bottom duration-500 delay-${index * 100}`}>
+                <div className="h-40 overflow-hidden">
+                  <img src={s.img} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="p-5">
+                  <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center mb-3">
+                    <s.icon className="h-4 w-4 text-accent" />
+                  </div>
+                  <h3 className="font-semibold text-foreground mb-2">{s.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
-  </>
-);
+      </section>
+
+      {/* CTA */}
+      <section className="py-16 bg-[#0f2044] text-center">
+        <div className="max-w-[1280px] mx-auto px-6 animate-in fade-in slide-in-from-bottom duration-700">
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Ready to close your next deal?</h2>
+          <p className="text-white/60 mb-8 max-w-lg mx-auto">Let us handle the financial and legal side so you can focus on the property.</p>
+          <div className="flex justify-center gap-4 flex-wrap">
+            <Link to="/contact"><Button variant="hero" size="lg">Contact Us <FaArrowRight className="ml-2 h-3.5 w-3.5" /></Button></Link>
+            <Link to="/request-quote"><Button variant="hero-outline" size="lg">Request a Quote</Button></Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
 
 export default RealEstatePage;

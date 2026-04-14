@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { FaUser, FaEnvelope, FaPhone, FaCommentAlt, FaMapMarkerAlt, FaClock } from "react-icons/fa";
@@ -11,6 +11,11 @@ interface ContactFormData {
 }
 
 const ContactPage = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState<ContactFormData>({ name: "", email: "", phone: "", message: "" });
@@ -63,9 +68,9 @@ const ContactPage = () => {
           <div className="absolute inset-0 bg-[#0f2044]/85" />
         </div>
         <div className="relative max-w-[1280px] mx-auto px-6 py-20 text-center w-full">
-          <div className="h-px w-16 bg-accent mb-8 mx-auto" />
-          <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">Contact Us</h1>
-          <p className="mt-6 text-lg text-white/70 leading-relaxed max-w-xl mx-auto">
+          <div className={`h-px w-16 bg-accent mb-8 mx-auto transition-all duration-700 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-50'}`} />
+          <h1 className={`text-4xl md:text-5xl font-bold text-white tracking-tight transition-all duration-1000 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>Contact Us</h1>
+          <p className={`mt-6 text-lg text-white/70 leading-relaxed max-w-xl mx-auto transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             Get in touch with our team. We're here to help.
           </p>
         </div>
@@ -76,7 +81,7 @@ const ContactPage = () => {
         <div className="max-w-[860px] mx-auto px-6">
 
           {/* Form Card */}
-          <div className="bg-white rounded-2xl shadow-xl p-8 md:p-10">
+          <div className="bg-white rounded-2xl shadow-xl p-8 md:p-10 animate-in fade-in slide-in-from-bottom duration-700">
             <h2 className="text-2xl font-bold text-foreground mb-2">Send Us a Message</h2>
             <p className="text-muted-foreground text-sm mb-8">Fill out the form below and we'll get back to you as soon as possible.</p>
 
@@ -169,19 +174,19 @@ const ContactPage = () => {
       {/* Contact Info Strip */}
       <section className="py-16 bg-[#0f2044]">
         <div className="max-w-[1280px] mx-auto px-6">
-          <div className="text-center mb-10">
+          <div className="text-center mb-10 animate-in fade-in slide-in-from-bottom duration-700">
             <h2 className="text-2xl font-bold text-white mb-2">Get in Touch</h2>
             <p className="text-white/60 text-sm">Reach out to us and we'll respond within one business day.</p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
             {[
               { icon: FaMapMarkerAlt, label: "Office", value: "Toronto, Ontario, Canada" },
               { icon: FaEnvelope, label: "Email", value: "info@chadaaccounting.com", href: "mailto:info@chadaaccounting.com" },
               { icon: FaPhone, label: "Phone", value: "+1 (555) 000-0000", href: "tel:+15550000000" },
               { icon: FaClock, label: "Hours", value: "Mon – Fri, 9am – 5pm EST" },
-            ].map((item) => (
-              <div key={item.label} className="flex flex-col items-center text-center gap-3">
+            ].map((item, index) => (
+              <div key={item.label} className={`flex flex-col items-center text-center gap-3 animate-in fade-in zoom-in duration-500 delay-${index * 100}`}>
                 <div className="h-12 w-12 rounded-xl bg-accent/20 flex items-center justify-center flex-shrink-0">
                   <item.icon className="h-5 w-5 text-accent" />
                 </div>
@@ -198,24 +203,8 @@ const ContactPage = () => {
               </div>
             ))}
           </div>
-
-
         </div>
       </section>
-
-      {/* Map */}
-      <div className="h-72 w-full">
-        <iframe
-          title="Office Location"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d184552.57291745!2d-79.54286!3d43.71800!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4cb90d7c63ba5%3A0x323555502ab4c477!2sToronto%2C%20ON%2C%20Canada!5e0!3m2!1sen!2s!4v1700000000000"
-          width="100%"
-          height="100%"
-          style={{ border: 0 }}
-          allowFullScreen
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
-      </div>
     </>
   );
 };

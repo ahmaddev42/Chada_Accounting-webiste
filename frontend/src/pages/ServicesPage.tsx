@@ -5,6 +5,7 @@ import {
   FaBook, FaFileInvoiceDollar, FaChartLine, FaMoneyCheckAlt, FaChartBar,
   FaBalanceScale, FaBuilding, FaFileContract, FaGavel, FaCalculator
 } from "react-icons/fa";
+import { useEffect, useState } from "react";
 
 const accountingServices = [
   {
@@ -61,6 +62,12 @@ const paralegalServices = [
 ];
 
 const ServicesPage = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
   return (
     <>
       {/* Hero */}
@@ -75,9 +82,9 @@ const ServicesPage = () => {
           <div className="absolute inset-0 bg-[#0f2044]/85" />
         </div>
         <div className="relative max-w-[1280px] mx-auto px-6 py-20 text-center w-full">
-          <div className="h-px w-16 bg-accent mb-8 mx-auto" />
-          <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">Our Services</h1>
-          <p className="mt-6 text-lg text-white/70 leading-relaxed max-w-xl mx-auto">
+          <div className={`h-px w-16 bg-accent mb-8 mx-auto transition-all duration-700 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-50'}`} />
+          <h1 className={`text-4xl md:text-5xl font-bold text-white tracking-tight transition-all duration-1000 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>Our Services</h1>
+          <p className={`mt-6 text-lg text-white/70 leading-relaxed max-w-xl mx-auto transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             Comprehensive accounting and paralegal solutions tailored to your needs.
           </p>
         </div>
@@ -86,17 +93,19 @@ const ServicesPage = () => {
       {/* Accounting Services */}
       <section id="accounting" className="py-20 bg-white scroll-mt-20">
         <div className="max-w-[1280px] mx-auto px-6">
-          <div className="flex items-center gap-3 mb-2">
-            <FaCalculator className="h-5 w-5 text-accent" />
-            <p className="text-sm font-semibold uppercase tracking-wider text-accent">Financial Services</p>
+          <div className="animate-in fade-in slide-in-from-bottom duration-700">
+            <div className="flex items-center gap-3 mb-2">
+              <FaCalculator className="h-5 w-5 text-accent" />
+              <p className="text-sm font-semibold uppercase tracking-wider text-accent">Financial Services</p>
+            </div>
+            <h2 className="text-3xl font-bold text-foreground tracking-tight mb-4">Accounting Services</h2>
+            <p className="text-muted-foreground mb-12 max-w-2xl">
+              We provide a full range of accounting services to keep your finances organized, compliant, and optimized for growth.
+            </p>
           </div>
-          <h2 className="text-3xl font-bold text-foreground tracking-tight mb-4">Accounting Services</h2>
-          <p className="text-muted-foreground mb-12 max-w-2xl">
-            We provide a full range of accounting services to keep your finances organized, compliant, and optimized for growth.
-          </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {accountingServices.map((s) => (
-              <div key={s.title} className="rounded-xl border border-border bg-white overflow-hidden transition-all hover:border-accent hover:shadow-lg group">
+            {accountingServices.map((s, index) => (
+              <div key={s.title} className={`rounded-xl border border-border bg-white overflow-hidden transition-all hover:border-accent hover:shadow-lg group animate-in fade-in slide-in-from-bottom duration-500 delay-${index * 100}`}>
                 <div className="h-44 overflow-hidden">
                   <img src={s.img} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                 </div>
@@ -116,17 +125,19 @@ const ServicesPage = () => {
       {/* Paralegal Services */}
       <section id="paralegal" className="py-20 bg-slate-50 scroll-mt-20">
         <div className="max-w-[1280px] mx-auto px-6">
-          <div className="flex items-center gap-3 mb-2">
-            <FaBalanceScale className="h-5 w-5 text-accent" />
-            <p className="text-sm font-semibold uppercase tracking-wider text-accent">Legal Services</p>
+          <div className="animate-in fade-in slide-in-from-bottom duration-700">
+            <div className="flex items-center gap-3 mb-2">
+              <FaBalanceScale className="h-5 w-5 text-accent" />
+              <p className="text-sm font-semibold uppercase tracking-wider text-accent">Legal Services</p>
+            </div>
+            <h2 className="text-3xl font-bold text-foreground tracking-tight mb-4">Paralegal Services</h2>
+            <p className="text-muted-foreground mb-12 max-w-2xl">
+              Our paralegal team provides professional legal support to help you navigate business and personal legal matters with confidence.
+            </p>
           </div>
-          <h2 className="text-3xl font-bold text-foreground tracking-tight mb-4">Paralegal Services</h2>
-          <p className="text-muted-foreground mb-12 max-w-2xl">
-            Our paralegal team provides professional legal support to help you navigate business and personal legal matters with confidence.
-          </p>
           <div className="grid md:grid-cols-3 gap-8">
-            {paralegalServices.map((s) => (
-              <div key={s.title} className="rounded-xl border border-border bg-white overflow-hidden transition-all hover:border-accent hover:shadow-lg group">
+            {paralegalServices.map((s, index) => (
+              <div key={s.title} className={`rounded-xl border border-border bg-white overflow-hidden transition-all hover:border-accent hover:shadow-lg group animate-in fade-in slide-in-from-bottom duration-500 delay-${index * 150}`}>
                 <div className="h-44 overflow-hidden">
                   <img src={s.img} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                 </div>
@@ -145,7 +156,7 @@ const ServicesPage = () => {
 
       {/* CTA */}
       <section className="py-16 bg-[#0f2044] text-center">
-        <div className="max-w-[1280px] mx-auto px-6">
+        <div className="max-w-[1280px] mx-auto px-6 animate-in fade-in slide-in-from-bottom duration-700">
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Need a specific service?</h2>
           <p className="text-white/60 mb-8 max-w-lg mx-auto">Contact us today and we'll match you with the right solution for your needs.</p>
           <div className="flex justify-center gap-4 flex-wrap">

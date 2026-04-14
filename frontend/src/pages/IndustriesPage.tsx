@@ -1,6 +1,7 @@
 import { FaHome, FaBriefcase, FaBuilding, FaUsers, FaArrowRight, FaCheckCircle } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
 
 const industries = [
   {
@@ -70,6 +71,12 @@ const industries = [
 ];
 
 const IndustriesPage = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
   return (
     <>
       {/* Hero */}
@@ -84,9 +91,9 @@ const IndustriesPage = () => {
           <div className="absolute inset-0 bg-[#0f2044]/85" />
         </div>
         <div className="relative max-w-[1280px] mx-auto px-6 py-20 text-center w-full">
-          <div className="h-px w-16 bg-accent mb-8 mx-auto" />
-          <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">Industries We Serve</h1>
-          <p className="mt-6 text-lg text-white/70 leading-relaxed max-w-xl mx-auto">
+          <div className={`h-px w-16 bg-accent mb-8 mx-auto transition-all duration-700 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-50'}`} />
+          <h1 className={`text-4xl md:text-5xl font-bold text-white tracking-tight transition-all duration-1000 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>Industries We Serve</h1>
+          <p className={`mt-6 text-lg text-white/70 leading-relaxed max-w-xl mx-auto transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             Specialized accounting and paralegal services tailored to the unique needs of each industry.
           </p>
         </div>
@@ -103,7 +110,7 @@ const IndustriesPage = () => {
             <div className="grid md:grid-cols-2 gap-14 items-center">
 
               {/* Content */}
-              <div className={i % 2 !== 0 ? "md:order-2" : ""}>
+              <div className={`${i % 2 !== 0 ? "md:order-2" : ""} animate-in fade-in slide-in-from-${i % 2 === 0 ? 'left' : 'right'} duration-700`}>
                 <div className="inline-flex items-center gap-2 bg-accent/10 text-accent text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full mb-5">
                   <industry.icon className="h-3.5 w-3.5" />
                   {industry.title}
@@ -129,12 +136,12 @@ const IndustriesPage = () => {
               </div>
 
               {/* Image */}
-              <div className={i % 2 !== 0 ? "md:order-1" : ""}>
+              <div className={`${i % 2 !== 0 ? "md:order-1" : ""} animate-in fade-in slide-in-from-${i % 2 === 0 ? 'right' : 'left'} duration-700`}>
                 <div className="relative">
                   <img
                     src={industry.img}
                     alt={industry.title}
-                    className="rounded-2xl shadow-2xl w-full object-cover h-[440px]"
+                    className="rounded-2xl shadow-2xl w-full h-[440px] object-cover"
                     loading="lazy"
                   />
                   <div className="absolute -bottom-5 -right-5 bg-accent text-white rounded-xl px-5 py-4 shadow-lg hidden md:block">
@@ -151,7 +158,7 @@ const IndustriesPage = () => {
 
       {/* CTA */}
       <section className="py-16 bg-[#0f2044] text-center">
-        <div className="max-w-[1280px] mx-auto px-6">
+        <div className="max-w-[1280px] mx-auto px-6 animate-in fade-in slide-in-from-bottom duration-700">
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Don't see your industry?</h2>
           <p className="text-white/60 mb-8 max-w-lg mx-auto">
             We work with clients across many sectors. Contact us to discuss your specific needs.
