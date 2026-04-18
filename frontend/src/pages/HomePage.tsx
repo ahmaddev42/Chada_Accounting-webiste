@@ -35,12 +35,12 @@ const HomePage = () => {
           <p className={`mt-6 text-lg text-white/70 leading-relaxed max-w-xl mx-auto transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             Precision in every entry. Clarity in every counsel. Trusted by businesses and individuals across industries.
           </p>
-          <div className={`flex flex-wrap justify-center gap-4 mt-10 transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-            <Link to="/contact">
-              <Button variant="hero" size="xl">Get Started</Button>
+          <div className={`flex flex-row flex-nowrap justify-center gap-3 mt-10 transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+            <Link to="/contact" className="inline-flex shrink-0">
+              <Button variant="hero" className="h-11 px-5 text-sm md:h-14 md:px-10 md:text-base whitespace-nowrap">Get Started</Button>
             </Link>
-            <Link to="/services">
-              <Button variant="hero-outline" size="xl">Our Services</Button>
+            <Link to="/services" className="inline-flex shrink-0">
+              <Button variant="hero-outline" className="h-11 px-5 text-sm md:h-14 md:px-10 md:text-base whitespace-nowrap">Our Services</Button>
             </Link>
           </div>
         </div>
