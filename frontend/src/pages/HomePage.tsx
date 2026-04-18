@@ -23,7 +23,7 @@ const HomePage = () => {
             src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80"
             alt="Modern office building"
             className="w-full h-full object-cover"
-            fetchpriority="high"
+            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0f2044]/90 via-[#0f2044]/80 to-[#0f2044]/70" />
         </div>
