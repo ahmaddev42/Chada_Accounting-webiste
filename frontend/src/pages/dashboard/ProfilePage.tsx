@@ -14,10 +14,10 @@ const ProfilePage = () => {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState<ProfileFormData>({
-    name: "John Doe",
-    email: "john@example.com",
-    phone: "+1 (555) 000-0000",
-    address: "Toronto, Ontario, Canada",
+    name: "",
+    email: "",
+    phone: "",
+    address: "",
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -52,22 +52,11 @@ const ProfilePage = () => {
           <div className="h-20 w-20 rounded-full bg-accent/10 flex items-center justify-center mb-4">
             <FaUser className="h-8 w-8 text-accent" />
           </div>
-          <h3 className="font-semibold text-foreground">{form.name}</h3>
-          <p className="text-sm text-muted-foreground mt-1">{form.email}</p>
+          <h3 className="font-semibold text-foreground">{form.name || "Your Name"}</h3>
+          {form.email && <p className="text-sm text-muted-foreground mt-1">{form.email}</p>}
           <span className="mt-3 text-xs bg-green-50 text-green-600 font-medium px-3 py-1 rounded-full">Active Client</span>
 
-          <div className="w-full mt-6 space-y-3 text-left">
-            {[
-              { icon: FaEnvelope, value: form.email },
-              { icon: FaPhone, value: form.phone },
-              { icon: FaMapMarkerAlt, value: form.address },
-            ].map((item, i) => (
-              <div key={i} className="flex items-center gap-3">
-                <item.icon className="h-3.5 w-3.5 text-accent flex-shrink-0" />
-                <span className="text-sm text-muted-foreground truncate">{item.value}</span>
-              </div>
-            ))}
-          </div>
+
         </div>
 
         {/* Edit form */}
